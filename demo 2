@@ -1,0 +1,149 @@
+--[[
+    ███╗   ██╗██╗  ██╗ █████╗ ████████╗    ██╗  ██╗██╗   ██╗██████╗ 
+    ████╗  ██║██║  ██║██╔══██╗╚══██╔══╝    ██║  ██║██║   ██║██╔══██╗
+    ██╔██╗ ██║███████║███████║   ██║       ███████║██║   ██║██████╔╝
+    ██║╚██╗██║██╔══██║██╔══██║   ██║       ██╔══██║██║   ██║██╔══██╗
+    ██║ ╚████║██║  ██║██║  ██║   ██║       ██║  ██║╚██████╔╝██████╔╝
+    ╚═╝  ╚═══╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝       ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ 
+    
+                    N H A T   H U B
+                 Blox Fruits - Delta Mobile
+              Siêu Tốc Độ & Nhảy Cao
+]]
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Nhat Hub | Blox Fruits",
+    LoadingTitle = "Nhat Hub",
+    LoadingSubtitle = "Siêu Tốc Độ - Blox Fruits",
+})
+
+local MainTab = Window:CreateTab("Tốc Độ & Nhảy", 4483362458)
+
+MainTab:CreateSection("🚀 Tốc Độ Siêu Cao")
+
+local SpeedToggle = MainTab:CreateToggle({
+    Name = "Bật Tốc Độ Siêu Cao",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().SuperSpeed = Value
+        if Value then
+            spawn(function()
+                while getgenv().SuperSpeed do
+                    pcall(function()
+                        local humanoid = game.Players.LocalPlayer.Character:FindFirstChild("Humanoid")
+                        if humanoid then
+                            humanoid.WalkSpeed = getgenv().SpeedValue or 250
+                        end
+                    end)
+                    wait(0.1)
+                end
+            end)
+        else
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+            end)
+        end
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "Giá Trị Tốc Độ",
+    Range = {16, 500},
+    Increment = 10,
+    CurrentValue = 250,
+    Callback = function(Value)
+        getgenv().SpeedValue = Value
+        if getgenv().SuperSpeed then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+            end)
+        end
+    end,
+})
+
+MainTab:CreateSection("🦘 Độ Nhảy Siêu Cao")
+
+local JumpToggle = MainTab:CreateToggle({
+    Name = "Bật Độ Nhảy Cao",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().SuperJump = Value
+        if Value then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = getgenv().JumpValue or 350
+            end)
+        else
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = 50
+            end)
+        end
+    end,
+})
+
+MainTab:CreateSlider({
+    Name = "Giá Trị Độ Nhảy",
+    Range = {50, 800},
+    Increment = 10,
+    CurrentValue = 350,
+    Callback = function(Value)
+        getgenv().JumpValue = Value
+        if getgenv().SuperJump then
+            pcall(function()
+                game.Players.LocalPlayer.Character.Humanoid.JumpPower = Value
+            end)
+        end
+    end,
+})
+
+MainTab:CreateToggle({
+    Name = "Nhảy Vô Hạn",
+    CurrentValue = true,
+    Callback = function(Value)
+        getgenv().InfiniteJump = Value
+    end,
+})
+
+-- Infinite Jump
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if getgenv().InfiniteJump then
+        pcall(function()
+            game.Players.LocalPlayer.Character.Humanoid:ChangeState("Jumping")
+        end)
+    end
+end)
+
+-- ==================== TIỆN ÍCH ====================
+local UtilityTab = Window:CreateTab("Tiện Ích", 4483362458)
+
+UtilityTab:CreateToggle({
+    Name = "NoClip (Xuyên Tường)",
+    CurrentValue = false,
+    Callback = function(Value)
+        getgenv().NoClip = Value
+    end,
+})
+
+game:GetService("RunService").Stepped:Connect(function()
+    if getgenv().NoClip then
+        pcall(function()
+            local char = game.Players.LocalPlayer.Character
+            if char then
+                for _, part in pairs(char:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        part.CanCollide = false
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+Rayfield:Notify({
+    Title = "Nhat Hub - Blox Fruits",
+    Content = "Đã load thành công!\nBật toggle và kéo thanh trượt để dùng siêu tốc độ.",
+    Duration = 8,
+})
+
+print("✅ Nhat Hub Blox Fruits Loaded!")
